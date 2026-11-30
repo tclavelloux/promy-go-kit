@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/tclavelloux/promy-go-kit/compare/v1.0.1...v1.1.0) (2026-11-30)
+
+
+### Features
+
+* **echoauth:** add shared Firebase and API-key Echo authentication ([#10](https://github.com/tclavelloux/promy-go-kit/issues/10)) ([d7d3046](https://github.com/tclavelloux/promy-go-kit/commit/d7d3046fa2a9502a851cc7074c2fce3816b51fc9))
+
 ## [1.0.1](https://github.com/tclavelloux/promy-go-kit/compare/v1.0.0...v1.0.1) (2026-11-24)
 
 
