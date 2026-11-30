@@ -37,6 +37,39 @@ Enable Railway tracing and keep its injected variables: see [promy-template-go H
 - Switch sinks (for example to Grafana Cloud) by setting `OTEL_EXPORTER_OTLP_ENDPOINT` and `OTEL_EXPORTER_OTLP_HEADERS` and removing the `tracing` block. No code change.
 - No endpoint at boot: one warning `otlp-http trace processor without OTEL_EXPORTER_OTLP_ENDPOINT, spans are not exported`, then the service runs without exporting.
 
+## Use echoauth in a service
+
+Add the middlewares as fxhttpserver providers:
+
+```go
+import "github.com/tclavelloux/promy-go-kit/echoauth"
+
+fx.Provide(
+	echoauth.NewFirebaseAuthMiddleware,
+	echoauth.NewAPIKeyMiddleware,
+	echoauth.NewDualAuthMiddleware,
+)
+```
+
+Variables read by the env constructors:
+
+| Variable | Used by | Unset |
+|---|---|---|
+| `FIREBASE_SERVICE_ACCOUNT_JSON` | Firebase, dual | `dev`/`test`: noop authenticator; else boot error |
+| `API_KEY` | API key, dual | `dev`/`test`: nothing matches; else boot error |
+
+Build a middleware from explicit authenticators (a service with its own credential source, or tests):
+
+```go
+dual := echoauth.NewDualAuthMiddlewareWith(
+	echoauth.NewAPIKeyAuthenticator(cfg.GetString("auth.api_key")),
+	firebaseAuthenticator,
+)
+optional := echoauth.NewOptionalAuthMiddleware(firebaseAuthenticator)
+```
+
+Read the identity in a handler with `c.Get(echoauth.ContextKeyUID)`. In tests, wire `echoauth.NewTestAuthenticator()` and send `X-Test-Firebase-UID`.
+
 ## Getting Started
 
 ### Prerequisites
