@@ -22,5 +22,6 @@ go test -run TestModule_ExportsSpansOverHTTPWithHeaders -v ./fxotlphttp/...
 - Shared modules decorating Yokai dependencies are root-level `fx.Options`, never `fx.Module`: fx scopes decorators to their declaring module.
 - Never fail service boot from telemetry code: log a warning and degrade.
 - `fxotlphttp` reads only the standard `OTEL_EXPORTER_OTLP_*` variables. No sink-specific code or endpoint (decision: promy-steering#16).
-- Tests start a real fx app with `fxconfig`, `fxlog` and `fxtrace`; config lives in `<package>/testdata/`.
+- `echoauth` middlewares fail closed: strict by default; use the optional variant only where downstream authorization fails closed.
+- fx module tests start a real fx app with `fxconfig`, `fxlog` and `fxtrace`; config lives in `<package>/testdata/`. `echoauth` tests drive Echo contexts directly.
 - `.github/workflows/` and `.github/dependabot.yml` are governed by `promy-github-workflows`: never edit them here.
