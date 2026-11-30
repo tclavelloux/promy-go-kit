@@ -79,7 +79,7 @@ func NewFirebaseAuthMiddleware() (*FirebaseAuthMiddleware, error) {
 		return nil, err
 	}
 
-	return &FirebaseAuthMiddleware{NewAuthMiddleware(authenticator)}, nil
+	return &FirebaseAuthMiddleware{NewAuthMiddleware(RequireCredentials(authenticator, MessageMissingAuthorization))}, nil
 }
 
 // APIKeyMiddleware enforces API-key authentication for service-to-service calls.
@@ -112,11 +112,15 @@ func NewDualAuthMiddleware() (*DualAuthMiddleware, error) {
 		return nil, err
 	}
 
-	return NewDualAuthMiddlewareWith(apiKey, firebaseAuth), nil
+	return &DualAuthMiddleware{NewAuthMiddleware(RequireCredentials(
+		NewChainAuthenticator(apiKey, firebaseAuth),
+		MessageMissingAuthorization,
+	))}, nil
 }
 
 // NewDualAuthMiddlewareWith creates a strict dual middleware from explicit
-// authenticators, API key first.
+// authenticators, API key first. A request with neither credential gets 401
+// "authentication required".
 func NewDualAuthMiddlewareWith(apiKey, firebase Authenticator) *DualAuthMiddleware {
 	return &DualAuthMiddleware{NewAuthMiddleware(NewChainAuthenticator(apiKey, firebase))}
 }

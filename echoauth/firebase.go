@@ -74,15 +74,19 @@ func NewFirebaseAuthenticatorFromEnv() (Authenticator, error) {
 }
 
 // Authenticate resolves the caller identity from the request's Firebase ID token.
+// A missing Authorization header returns (nil, nil); a malformed header or an
+// invalid token returns 401.
+//
+//nolint:nilnil // (nil, nil) is the Authenticator contract for "no identity resolved".
 func (a *FirebaseAuthenticator) Authenticate(c echo.Context) (*Identity, error) {
 	ctx := c.Request().Context()
 	logger := log.CtxLogger(ctx)
 
 	authHeader := c.Request().Header.Get("Authorization")
 	if authHeader == "" {
-		logger.Warn().Msg("missing authorization header")
-
-		return nil, echo.NewHTTPError(http.StatusUnauthorized, "missing authorization header")
+		// No credentials: decline so a chain can try the next scheme. A strict
+		// middleware, or RequireCredentials, turns this into a 401.
+		return nil, nil
 	}
 
 	// Parse "Bearer <token>"

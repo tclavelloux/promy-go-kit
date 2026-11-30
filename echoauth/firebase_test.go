@@ -144,16 +144,14 @@ func TestNewFirebaseAuthenticator(t *testing.T) {
 	})
 }
 
-func TestFirebaseAuthenticator_Authenticate_MissingHeader(t *testing.T) {
+// No Authorization header means no credentials: the authenticator declines.
+func TestFirebaseAuthenticator_Authenticate_MissingHeaderDeclines(t *testing.T) {
 	a := &FirebaseAuthenticator{}
 
 	identity, err := a.Authenticate(newCtx(""))
 
+	require.NoError(t, err)
 	assert.Nil(t, identity)
-	var httpErr *echo.HTTPError
-	require.ErrorAs(t, err, &httpErr)
-	assert.Equal(t, http.StatusUnauthorized, httpErr.Code)
-	assert.Equal(t, "missing authorization header", httpErr.Message)
 }
 
 func TestFirebaseAuthenticator_Authenticate_MalformedHeader(t *testing.T) {

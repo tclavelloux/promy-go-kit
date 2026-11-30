@@ -68,7 +68,15 @@ dual := echoauth.NewDualAuthMiddlewareWith(
 optional := echoauth.NewOptionalAuthMiddleware(firebaseAuthenticator)
 ```
 
-Read the identity in a handler with `c.Get(echoauth.ContextKeyUID)`. In tests, wire `echoauth.NewTestAuthenticator()` and send `X-Test-Firebase-UID`.
+Keep a credential required under the optional middleware (routes whose handlers authorize, but must still reject a request without a token in production):
+
+```go
+optional := echoauth.NewOptionalAuthMiddleware(
+	echoauth.RequireCredentials(firebaseAuthenticator, echoauth.MessageMissingAuthorization),
+)
+```
+
+Read the identity in a handler with `c.Get(echoauth.ContextKeyUID)`. In test bootstrap code only, wire `echoauthtest.NewTestAuthenticator()` (`github.com/tclavelloux/promy-go-kit/echoauth/echoauthtest`) and send `X-Test-Firebase-UID`.
 
 ## Getting Started
 

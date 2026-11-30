@@ -45,9 +45,10 @@ echoauth/
 ├── apikey.go        # constant-time X-API-Key authenticator
 ├── chain.go         # first identity wins, hard error short-circuits
 ├── noop.go          # declines every request
-├── testauth.go      # trusts X-Test-Firebase-* headers, tests only
+├── require.go       # RequireCredentials: a declined request becomes 401
 ├── middleware.go    # AuthMiddleware (strict, optional) and the typed wrappers
-└── *_test.go
+├── *_test.go
+└── echoauthtest/     # TestAuthenticator: trusts X-Test-Firebase-* headers, test bootstrap only
 ```
 
 ### fxotlphttp
@@ -61,7 +62,8 @@ echoauth/
 
 ### echoauth
 
-- `Authenticator` returns `(nil, nil)` for "no credentials"; a hard error short-circuits a chain.
+- `Authenticator` returns `(nil, nil)` for "no credentials", including a Firebase request without an `Authorization` header; a malformed header, an invalid token or a wrong key is a hard error that short-circuits a chain.
+- `RequireCredentials` turns a declined request into a 401: the env Firebase and dual middlewares use it to answer `missing authorization header`.
 - `NewAuthMiddleware` is strict: a nil identity returns 401. `NewOptionalAuthMiddleware` passes it through; use it only where downstream authorization fails closed.
 - Env constructors fail on missing `API_KEY` or `FIREBASE_SERVICE_ACCOUNT_JSON` outside `dev`/`test`; in `dev`/`test` a missing Firebase credential yields a noop authenticator.
 - `FirebaseAuthMiddleware`, `APIKeyMiddleware` and `DualAuthMiddleware` are distinct types so fxhttpserver's middleware lookup (`PkgPath+Name`) does not collide with a service's own.
@@ -78,7 +80,8 @@ echoauth/
 | `echoauth.Authenticator`, `echoauth.Identity` | caller-identity contract |
 | `echoauth.NewFirebaseAuthenticator`, `NewFirebaseAuthenticatorFromEnv` | Firebase ID-token authenticator |
 | `echoauth.NewAPIKeyAuthenticator`, `NewAPIKeyAuthenticatorFromEnv` | API-key authenticator |
-| `echoauth.NewChainAuthenticator`, `NewNoopAuthenticator`, `NewTestAuthenticator` | chain, fail-closed fallback, test double |
+| `echoauth.NewChainAuthenticator`, `NewNoopAuthenticator`, `RequireCredentials` | chain, fail-closed fallback, required-credential wrapper |
+| `echoauthtest.NewTestAuthenticator` | header-trusting test double, test bootstrap only |
 | `echoauth.NewAuthMiddleware`, `NewOptionalAuthMiddleware` | strict and optional middleware |
 | `echoauth.NewFirebaseAuthMiddleware`, `NewAPIKeyMiddleware`, `NewDualAuthMiddleware`, `NewDualAuthMiddlewareWith` | typed middlewares for fxhttpserver |
 | `echoauth.ContextKeyUID`, `ContextKeyAuthMethod`, `ContextKeyEmail` | Echo context keys set on success |
