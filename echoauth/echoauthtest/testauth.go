@@ -1,6 +1,12 @@
-package echoauth
+// Package echoauthtest holds the header-trusting test authenticator for
+// echoauth. Import it only from test bootstrap code (a service's RunTest),
+// never from production wiring.
+package echoauthtest
 
-import "github.com/labstack/echo/v4"
+import (
+	"github.com/labstack/echo/v4"
+	"github.com/tclavelloux/promy-go-kit/echoauth"
+)
 
 // Headers read by TestAuthenticator.
 const (
@@ -23,15 +29,15 @@ func NewTestAuthenticator() *TestAuthenticator {
 // returns (nil, nil) when the header is absent.
 //
 //nolint:nilnil // (nil, nil) is the Authenticator contract for "no identity resolved".
-func (a *TestAuthenticator) Authenticate(c echo.Context) (*Identity, error) {
+func (a *TestAuthenticator) Authenticate(c echo.Context) (*echoauth.Identity, error) {
 	uid := c.Request().Header.Get(TestUIDHeader)
 	if uid == "" {
 		return nil, nil
 	}
 
-	return &Identity{
+	return &echoauth.Identity{
 		UID:    uid,
 		Email:  c.Request().Header.Get(TestEmailHeader),
-		Method: MethodTest,
+		Method: echoauth.MethodTest,
 	}, nil
 }
