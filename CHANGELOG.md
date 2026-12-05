@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/tclavelloux/promy-go-kit/compare/v1.1.0...v1.1.1) (2026-12-05)
+
+
+### Miscellaneous
+
+* **pre-commit:** bump governance hooks to hooks/v1.20.0 ([#12](https://github.com/tclavelloux/promy-go-kit/issues/12)) ([90d7179](https://github.com/tclavelloux/promy-go-kit/commit/90d71797e28ba301f75b42eb2bc4f192b8a814c3))
+
 ## [1.1.0](https://github.com/tclavelloux/promy-go-kit/compare/v1.0.1...v1.1.0) (2026-11-30)
 
 
