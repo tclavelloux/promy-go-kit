@@ -22,7 +22,7 @@ coverage:
 # Pinned to the version promy-github-workflows' go-coverage.yml runs in CI; bump both together.
 .PHONY: install-go-test-coverage
 install-go-test-coverage:
-	go install github.com/vladopajic/go-test-coverage/v2@v2.23.0
+	go install github.com/vladopajic/go-test-coverage/v2@v2.23.1
 
 # Runs the race suite and gates it on .testcoverage.yml, the same thresholds CI enforces.
 # Wired to the pre-push stage in .pre-commit-config.yaml.
