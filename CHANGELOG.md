@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.1.1](https://github.com/tclavelloux/promy-go-kit/compare/v1.1.0...v1.1.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** patch GO-2026-7049, GO-2026-7051, GO-2026-7052 ([#17](https://github.com/tclavelloux/promy-go-kit/issues/17)) ([a37f6b0](https://github.com/tclavelloux/promy-go-kit/commit/a37f6b0038fb6fa403fbe6bf1e12087828318484))
+
+
+### Build System
+
+* **deps:** bump the gomod group with 22 updates ([#15](https://github.com/tclavelloux/promy-go-kit/issues/15)) ([fc4f2f8](https://github.com/tclavelloux/promy-go-kit/commit/fc4f2f80a5207139f3f37b5dc7efda43fd0f3934))
+
+
+### Continuous Integration
+
+* **governance:** adopt hooks/v1.24.0 and the reusable gitleaks workflow ([#16](https://github.com/tclavelloux/promy-go-kit/issues/16)) ([ca8c9d6](https://github.com/tclavelloux/promy-go-kit/commit/ca8c9d6862cc0329ac02c3c5e9b9020afeb17c26))
+
+
+### Miscellaneous
+
+* **pre-commit:** adopt hooks/v1.21.0 and go-test-coverage 2.23.1 ([#14](https://github.com/tclavelloux/promy-go-kit/issues/14)) ([7c7e814](https://github.com/tclavelloux/promy-go-kit/commit/7c7e81495675d75f9863800bcda16fbf0f552c0d))
+* **pre-commit:** bump governance hooks to hooks/v1.20.0 ([#12](https://github.com/tclavelloux/promy-go-kit/issues/12)) ([90d7179](https://github.com/tclavelloux/promy-go-kit/commit/90d71797e28ba301f75b42eb2bc4f192b8a814c3))
+
 ## [1.1.0](https://github.com/tclavelloux/promy-go-kit/compare/v1.0.1...v1.1.0) (2026-11-30)
 
 
