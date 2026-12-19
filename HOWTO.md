@@ -56,7 +56,10 @@ Variables read by the env constructors:
 | Variable | Used by | Unset |
 |---|---|---|
 | `FIREBASE_SERVICE_ACCOUNT_JSON` | Firebase, dual | `dev`/`test`: noop authenticator; else boot error |
-| `API_KEY` | API key, dual | `dev`/`test`: nothing matches; else boot error |
+| `API_KEY` | API key, dual | `dev`/`test`: every key rejected; else boot error |
+
+- `FIREBASE_SERVICE_ACCOUNT_JSON` holds the base64-encoded service-account JSON.
+- `APP_ENV` unset counts as "else": boot error.
 
 Build a middleware from explicit authenticators (a service with its own credential source, or tests):
 

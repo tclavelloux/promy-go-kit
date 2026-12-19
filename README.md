@@ -88,9 +88,10 @@ echoauth/
 
 ### Downstream (repos that import this module)
 
-- [promy-template-go](https://github.com/tclavelloux/promy-template-go), [promy-product](https://github.com/tclavelloux/promy-product), [promy-user](https://github.com/tclavelloux/promy-user), [promy-crm](https://github.com/tclavelloux/promy-crm), [promy-identifier](https://github.com/tclavelloux/promy-identifier): rollout tracked in [promy-steering#16](https://github.com/tclavelloux/promy-steering/issues/16).
-
-- `echoauth`: [promy-product](https://github.com/tclavelloux/promy-product), [promy-user](https://github.com/tclavelloux/promy-user) and [promy-crm](https://github.com/tclavelloux/promy-crm) consume it.
+| Package | Consumers |
+|---|---|
+| `fxotlphttp` | [promy-template-go](https://github.com/tclavelloux/promy-template-go), [promy-product](https://github.com/tclavelloux/promy-product), [promy-user](https://github.com/tclavelloux/promy-user), [promy-crm](https://github.com/tclavelloux/promy-crm), [promy-subscription](https://github.com/tclavelloux/promy-subscription), [promy-identifier](https://github.com/tclavelloux/promy-identifier) |
+| `echoauth`, `echoauthtest` | [promy-product](https://github.com/tclavelloux/promy-product), [promy-user](https://github.com/tclavelloux/promy-user), [promy-crm](https://github.com/tclavelloux/promy-crm), [promy-subscription](https://github.com/tclavelloux/promy-subscription) |
 
 ### Not owned by this library
 
@@ -103,4 +104,4 @@ echoauth/
 - [CHANGELOG.md](CHANGELOG.md)
 - [Fleet architecture](https://github.com/tclavelloux/promy-steering/blob/main/ARCHITECTURE.md)
 
-<!-- readme-updated-at: 2a35d20 -->
+<!-- readme-updated-at: b33cf01 -->
