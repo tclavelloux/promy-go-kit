@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.1.2](https://github.com/tclavelloux/promy-go-kit/compare/v1.1.1...v1.1.2) (2026-12-26)
+
+
+### Build System
+
+* **deps:** bump the gomod group with 10 updates ([#21](https://github.com/tclavelloux/promy-go-kit/issues/21)) ([b33cf01](https://github.com/tclavelloux/promy-go-kit/commit/b33cf01b6c391fcacd0601b65c9f6a88f5251972))
+* **deps:** bump the gomod group with 14 updates ([#18](https://github.com/tclavelloux/promy-go-kit/issues/18)) ([ab40182](https://github.com/tclavelloux/promy-go-kit/commit/ab40182c85fa2ee0c06d7a80278de229d713c339))
+* **deps:** bump the gomod group with 5 updates ([#23](https://github.com/tclavelloux/promy-go-kit/issues/23)) ([8c166cf](https://github.com/tclavelloux/promy-go-kit/commit/8c166cf1af2140d5c266d5adcdf03c410deb044d))
+
+
+### Continuous Integration
+
+* **governance:** adopt hooks/v1.25.0 and ignore dolthub/vitess in dependabot ([#19](https://github.com/tclavelloux/promy-go-kit/issues/19)) ([886353e](https://github.com/tclavelloux/promy-go-kit/commit/886353ed11e5427711dcb4c12f933239e5e057c5))
+
+
+### Documentation
+
+* refresh README and HOWTO ([#22](https://github.com/tclavelloux/promy-go-kit/issues/22)) ([8faba36](https://github.com/tclavelloux/promy-go-kit/commit/8faba36f7e2b6c32c2aad622c06411a36ede7a25))
+
+
+### Miscellaneous
+
+* **lint:** enable zerologlint, noctx and forbidigo ([#24](https://github.com/tclavelloux/promy-go-kit/issues/24)) ([757c096](https://github.com/tclavelloux/promy-go-kit/commit/757c096842960e61641c013108b1703fc82730b2))
+
 ## [1.1.1](https://github.com/tclavelloux/promy-go-kit/compare/v1.1.0...v1.1.1) (2026-12-11)
 
 
