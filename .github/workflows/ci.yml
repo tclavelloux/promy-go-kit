@@ -29,6 +29,7 @@ jobs:
     uses: tclavelloux/promy-github-workflows/.github/workflows/go-test.yml@go-test/v1
     with:
       timeout-minutes: 8
+      build-tags: gms_pure_go
 
   coverage:
     if: github.event.pull_request.draft == false

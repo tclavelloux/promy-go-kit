@@ -23,6 +23,7 @@ go get github.com/tclavelloux/promy-go-kit
 
 - `fxotlphttp`: exports Yokai traces over OTLP/HTTP when `modules.trace.processor.type: otlp-http`. Endpoint, headers and protocol come only from the standard `OTEL_EXPORTER_OTLP_*` variables. Decision: [promy-steering#16](https://github.com/tclavelloux/promy-steering/issues/16).
 - `echoauth`: Echo authentication shared by the HTTP services: Firebase ID-token and API-key authenticators, chain, and strict or optional middlewares that put the caller identity in the Echo context.
+- `fxgomysqlserver`: in-memory MySQL server ([go-mysql-server](https://github.com/dolthub/go-mysql-server)) as a Yokai module, for tests only; builds only with the `gms_pure_go` tag. Ported from [yokai-contrib](https://github.com/ankorstore/yokai-contrib/tree/main/fxgomysqlserver) under its [MIT license](fxgomysqlserver/LICENSE).
 
 ### Planned
 
@@ -49,6 +50,15 @@ echoauth/
 ├── middleware.go    # AuthMiddleware (strict, optional) and the typed wrappers
 ├── *_test.go
 └── echoauthtest/     # TestAuthenticator: trusts X-Test-Firebase-* headers, test bootstrap only
+
+fxgomysqlserver/      # every Go file: //go:build gms_pure_go
+├── module.go        # FxGoMySQLServerModule: config, server, lifecycle
+├── info.go          # core module info: DSN and sessions
+├── config/          # server config, transports, DSN
+├── server/          # GoMySQLServerFactory on the go-mysql-server memory provider
+├── testdata/        # Yokai config and free-port helper for the tests
+├── *_test.go
+└── LICENSE          # MIT, Ankorstore
 ```
 
 ### fxotlphttp
@@ -68,6 +78,13 @@ echoauth/
 - Env constructors fail on missing `API_KEY` or `FIREBASE_SERVICE_ACCOUNT_JSON` outside `dev`/`test`; in `dev`/`test` a missing Firebase credential yields a noop authenticator.
 - `FirebaseAuthMiddleware`, `APIKeyMiddleware` and `DualAuthMiddleware` are distinct types so fxhttpserver's middleware lookup (`PkgPath+Name`) does not collide with a service's own.
 
+### fxgomysqlserver
+
+- `FxGoMySQLServerModule` starts the server when the fx app is built; `memory` serves over an in-process listener, `tcp` over `host:port`.
+- App stop closes a `tcp` server only; a `memory` server is left running until the process exits.
+- Build tag `gms_pure_go`: go-mysql-server's pure-Go regex engine, so no ICU C++ headers. Its `REGEXP` behaviour differs from MySQL's.
+- Without the tag, `go build ./...`, `go test ./...` and `make vuln` skip the package.
+
 ## Boundaries
 
 ### Public API
@@ -85,6 +102,10 @@ echoauth/
 | `echoauth.NewAuthMiddleware`, `NewOptionalAuthMiddleware` | strict and optional middleware |
 | `echoauth.NewFirebaseAuthMiddleware`, `NewAPIKeyMiddleware`, `NewDualAuthMiddleware`, `NewDualAuthMiddlewareWith` | typed middlewares for fxhttpserver |
 | `echoauth.ContextKeyUID`, `ContextKeyAuthMethod`, `ContextKeyEmail` | Echo context keys set on success |
+| `fxgomysqlserver.FxGoMySQLServerModule`, `ModuleName` | fx module that runs the test database, configured by `modules.gomysqlserver.*` |
+| `fxgomysqlserver.FxGoMySQLServerModuleInfo` | core module info |
+| `fxgomysqlserver/config.GoMySQLServerConfig`, `NewGoMySQLServerConfig` | server config and `DSN()` |
+| `fxgomysqlserver/server.GoMySQLServerFactory`, `NewDefaultGoMySQLServerFactory` | server factory |
 
 ### Downstream (repos that import this module)
 

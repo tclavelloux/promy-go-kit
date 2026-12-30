@@ -1,10 +1,13 @@
+# fxgomysqlserver is test-only and builds only with this tag (pure-Go regex engine, no ICU headers).
+GO_TAGS := gms_pure_go
+
 .PHONY: setup
 setup:
 	pre-commit install --install-hooks
 
 .PHONY: test
 test:
-	go test -v -race -cover -count=1 ./...
+	go test -tags=$(GO_TAGS) -v -race -cover -count=1 ./...
 
 .PHONY: lint
 lint:
@@ -16,7 +19,7 @@ lint-install:
 
 .PHONY: coverage
 coverage:
-	go test -race -coverprofile=coverage.out ./...
+	go test -tags=$(GO_TAGS) -race -coverprofile=coverage.out ./...
 	go tool cover -html=coverage.out -o coverage.html
 
 # Pinned to the version promy-github-workflows' go-coverage.yml runs in CI; bump both together.
@@ -28,7 +31,7 @@ install-go-test-coverage:
 # Wired to the pre-push stage in .pre-commit-config.yaml.
 .PHONY: check-coverage
 check-coverage: install-go-test-coverage
-	go test -race -failfast -coverpkg=./... -covermode=atomic -coverprofile=coverage.out -count=1 ./...
+	go test -tags=$(GO_TAGS) -race -failfast -coverpkg=./... -covermode=atomic -coverprofile=coverage.out -count=1 ./...
 	$$(go env GOPATH)/bin/go-test-coverage --config=./.testcoverage.yml
 
 # Same pinned govulncheck + Go toolchain as CI's `vuln` job; blocks on any called vuln.
