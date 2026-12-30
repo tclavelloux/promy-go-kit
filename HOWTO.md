@@ -81,6 +81,69 @@ optional := echoauth.NewOptionalAuthMiddleware(
 
 Read the identity in a handler with `c.Get(echoauth.ContextKeyUID)`. In test bootstrap code only, wire `echoauthtest.NewTestAuthenticator()` (`github.com/tclavelloux/promy-go-kit/echoauth/echoauthtest`) and send `X-Test-Firebase-UID`.
 
+## Use fxgomysqlserver in a service
+
+Test-only in-memory MySQL. Import it only from `_test.go` files or files that start with the build tag:
+
+```go
+//go:build gms_pure_go
+
+package internal
+
+import "github.com/tclavelloux/promy-go-kit/fxgomysqlserver"
+
+func RunTest(tb testing.TB, options ...fx.Option) {
+	tb.Helper()
+
+	Bootstrapper.RunTestApp(
+		tb,
+		fxgomysqlserver.FxGoMySQLServerModule,
+		fx.Options(options...),
+	)
+}
+```
+
+Configure it in `configs/config.test.yaml`:
+
+```yaml
+modules:
+  gomysqlserver:
+    config:
+      transport: memory   # memory or tcp, required
+      user: user
+      password: password
+      host: localhost
+      port: 3306          # tcp only
+      database: db
+    log:
+      enabled: false      # server logs on stdout
+    trace:
+      enabled: false      # server spans
+```
+
+- Set every `config` key: an unset one is passed as empty, not defaulted.
+- Memory DSN: `<user>:<password>@memory(bufconn)/<database>`.
+- Run one live `memory` server per process: the MySQL driver's dialer is registered globally, so a second server takes over the first one's new connections. Do not run in parallel tests that each boot an app.
+- Coming from yokai-contrib `fxgomysqlserver`: switch the import and bump promy-go-kit in the same PR. This module requires a go-mysql-server version the contrib module does not compile with.
+
+Set the tag `gms_pure_go` everywhere tests are compiled:
+
+| Where | Setting |
+|---|---|
+| `go test`, `go vet` | `-tags=gms_pure_go` (in every `Makefile` target that runs them) |
+| `.golangci.yml` | `run.build-tags: [gms_pure_go]` |
+| `.github/workflows/ci.yml` | `build-tags: gms_pure_go` in the `test` job's `with:` |
+| gopls | `buildFlags`, below |
+
+```json
+"gopls": {
+  "buildFlags": ["-tags=gms_pure_go"]
+}
+```
+
+- Keep the import out of production files: the production build carries no tag, so it fails on the import instead of shipping the database.
+- Compile the production build without the tag (`go build ./...`) to catch that before CI.
+
 ## Getting Started
 
 ### Prerequisites
@@ -101,6 +164,8 @@ make test             # race suite
 make check-coverage   # race suite gated on .testcoverage.yml (also the pre-push hook)
 make coverage         # coverage.html
 ```
+
+- Pass `-tags=gms_pure_go` to a direct `go test` or `go vet`, else `fxgomysqlserver` is skipped.
 
 ### Lint
 
